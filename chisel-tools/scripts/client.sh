@@ -5,7 +5,7 @@ set -e
 
 # 默认配置
 DEFAULT_AUTH="admin:password123"
-DEFAULT_KEEPALIVE="25s"
+DEFAULT_KEEPALIVE="120s"
 
 # 显示帮助信息
 show_help() {
@@ -123,7 +123,8 @@ case $MODE in
         CMD="./chisel client --auth '${AUTH}' --keepalive ${KEEPALIVE} '${SERVER_URL}' \
   R:0.0.0.0:44300:127.0.0.1:25569 \
   R:0.0.0.0:28080:127.0.0.1:28080 \
-  R:0.0.0.0:7860:127.0.0.1:7860"
+  R:0.0.0.0:7860:127.0.0.1:7860 \
+  R:0.0.0.0:7861:127.0.0.1:7861"
         ;;
     "all")
         echo "🔧 模式: 全功能 (代理 + 映射)"
